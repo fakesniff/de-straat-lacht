@@ -8,7 +8,10 @@ wie Dennis is, het ontstaansverhaal, bereik, wat hij voor merken kan doen, en sa
 Definitieve versie op `main`. Publicatie via GitHub Pages (workflow `.github/workflows/deploy.yml`, deployt bij elke push naar main).
 
 ## Important decisions
-- Stack: Vite (vanilla HTML/CSS/JS), geen framework. Fonts zelf gehost via @fontsource (Anton + Inter).
+- Stack: Vite (vanilla HTML/CSS/JS), geen framework. Fonts zelf gehost via @fontsource (Anton + Inter, Permanent Marker alleen voor de quotes).
+- Animaties (december 2026): GSAP (ScrollTrigger + SplitText) en Lenis (smooth scroll), allemaal in `src/animations.js`.
+  Alles via `gsap.matchMedia()`: bij "minder beweging" staat alles direct stil en zichtbaar. Zonder JS is ook alles zichtbaar.
+- Het "Certified Kroketje"-shirtblok is verwijderd (december 2026), inclusief de foto.
 - Aanpasbare gegevens (e-mail, telefoon, WhatsApp, Instagram, Fakesniff-link, logo-pad) staan in `src/config.js`.
   Lege e-mail = samenwerk-knop opent Instagram DM.
 - Logo: `public/logo/logo.jpg` (bijgesneden uit `public/assets/…jpg`), zwarte achtergrond valt weg via `mix-blend-mode: screen`.

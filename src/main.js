@@ -2,8 +2,10 @@ import '@fontsource/anton/latin-400.css';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-700.css';
+import '@fontsource/permanent-marker/latin-400.css';
 import './style.css';
 import { config } from './config.js';
+import { initAnimations } from './animations.js';
 
 const isExternalUrl = (value) => /^https?:\/\//i.test(value);
 
@@ -36,3 +38,5 @@ if (logoImage && logoWrapper) {
 document.querySelectorAll('[data-year]').forEach((element) => {
   element.textContent = new Date().getFullYear();
 });
+
+initAnimations();
