@@ -3,51 +3,49 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>De Straat Lacht — Humor, actualiteit en social media</title>
+    <title>De Straat Lacht. Humor, actualiteit en social media</title>
     <meta name="description" content="De Straat Lacht. Humor, actualiteit en social media. Op mijn manier." />
     <meta name="theme-color" content="#0a0a0a" />
-    <meta property="og:title" content="De Straat Lacht — Humor, actualiteit en social media" />
+    <meta property="og:title" content="De Straat Lacht" />
     <meta property="og:description" content="De Straat Lacht. Humor, actualiteit en social media. Op mijn manier." />
     <meta property="og:type" content="website" />
     <!-- TODO: voeg og:image en canonical toe zodra het definitieve domein bekend is. -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Animaties verbergen pas iets als JS draait. Start de animatiecode niet binnen 3s, dan toont alles gewoon.
+      document.documentElement.classList.add('js');
+      setTimeout(function () {
+        if (!window.__dslAnimated) document.documentElement.classList.add('no-anim');
+      }, 3000);
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#inhoud">Naar de inhoud</a>
 
-    <header class="topbar">
-      <a class="brand" href="#home" aria-label="De Straat Lacht — naar boven">
+    <header class="topbar" data-topbar>
+      <a class="brand" href="#home" aria-label="De Straat Lacht, naar boven">
         <svg class="brand__crown" viewBox="0 0 48 32" aria-hidden="true"><path d="M4 8 15 19 24 4l9 15L44 8l-4 20H8L4 8Z" /></svg>
         <span>De Straat Lacht</span>
       </a>
       <nav class="nav" aria-label="Hoofdmenu">
-        <a href="#home">Home</a>
-        <a href="#verhaal">Verhaal</a>
-        <a href="#samenwerkingen">Samenwerkingen</a>
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#verhaal" data-nav="verhaal">Verhaal</a>
+        <a href="#samenwerkingen" data-nav="samenwerkingen">Samenwerkingen</a>
         <a href="https://instagram.com/destraatlacht_official" target="_blank" rel="noopener noreferrer" data-ig-link>Instagram</a>
       </nav>
     </header>
 
     <main id="inhoud">
-      <!-- Doorverwijzing naar het collab-shirt. Verkoop loopt via de Fakesniff-webshop. -->
-      <section class="drop" id="shirt" aria-labelledby="shirt-title">
-        <div class="drop__inner shell">
-          <div class="drop__text">
-            <p class="drop__kicker">Nieuw shirt · Fakesniff × FloVoices × De Straat Lacht</p>
-            <h2 id="shirt-title">Certified Kroketje</h2>
-            <p class="drop__intro">Het shirt van Flo, gemaakt samen met Fakesniff en De Straat Lacht. Je bestelt het in de webshop van Fakesniff.</p>
-            <a class="button button--light" href="https://fakesniff.com/products/certified-kroketje" target="_blank" rel="noopener">Bestel het shirt</a>
-          </div>
-          <a class="drop__photo" href="https://fakesniff.com/products/certified-kroketje" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-            <img src="/assets/shirt-certified-kroketje.jpg" alt="" width="1122" height="1402" fetchpriority="high" />
-          </a>
-        </div>
-      </section>
-
       <section class="hero" id="home" aria-labelledby="hero-title">
         <div class="hero__inner shell">
           <div class="hero-logo" data-logo>
-            <img src="/logo/logo.jpg" alt="" width="941" height="1025" fetchpriority="high" />
+            <div class="hero-logo__art">
+              <img src="/logo/logo.jpg" alt="" width="941" height="1025" fetchpriority="high" data-logo-img />
+              <span class="drop drop--1" aria-hidden="true"></span>
+              <span class="drop drop--2" aria-hidden="true"></span>
+              <span class="drop drop--3" aria-hidden="true"></span>
+              <span class="drop drop--4" aria-hidden="true"></span>
+            </div>
             <div class="logo-fallback" aria-hidden="true">
               <svg viewBox="0 0 90 54"><path d="M7 15 27 34 45 4l18 30 20-19-7 34H14L7 15Z" /></svg>
               <span class="logo-fallback__de">De</span>
@@ -56,54 +54,80 @@
             </div>
           </div>
           <div class="hero__content">
-            <h1 id="hero-title">De Straat Lacht</h1>
-            <p class="hero__intro">Humor, actualiteit en social media.<br />Op mijn manier.</p>
-            <div class="button-row">
-              <a class="button button--light" href="https://instagram.com/destraatlacht_official" target="_blank" rel="noopener noreferrer" data-ig-link>Instagram</a>
+            <h1 id="hero-title" data-hero>De Straat Lacht</h1>
+            <p class="hero__intro" data-hero>Humor, actualiteit en social media.<br />Op mijn manier.</p>
+            <div class="button-row" data-hero>
+              <a class="button button--light" href="https://instagram.com/destraatlacht_official" target="_blank" rel="noopener noreferrer" data-ig-link data-magnetic><span>Instagram</span></a>
             </div>
           </div>
         </div>
+        <a class="scroll-hint" href="#verhaal" aria-label="Naar het verhaal" data-hero><span></span></a>
       </section>
 
       <section class="section" id="verhaal" aria-labelledby="verhaal-title">
-        <div class="shell content-column">
-          <h2 id="verhaal-title">Ik ben Dennis.</h2>
-          <div class="prose">
+        <div class="shell">
+          <h2 id="verhaal-title" data-split>Ik ben Dennis.</h2>
+          <div class="prose" data-reveal>
             <p>Ik maak al jaren content voor social media.</p>
             <p>De Straat Lacht begon ooit gewoon als hobby. Ik plaatste filmpjes waar ik zelf om moest lachen. Er keken zo'n 200 tot 300 mensen mee.</p>
             <p>Op een gegeven moment stopte ik ermee. Toen kreeg ik ineens berichten:</p>
-            <blockquote>“Waarom ben je gestopt?”</blockquote>
+            <blockquote class="quote">
+              <p>“Waarom ben je gestopt?”</p>
+              <svg class="quote__stroke" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13C55 6 110 16 165 9s95 1 132-2" pathLength="1" /></svg>
+            </blockquote>
             <p>Dus ging ik weer door. Maar nu met mijn eigen tekst erbij.</p>
           </div>
+        </div>
 
-          <p class="statement"><span>Van 300 views</span><br />naar <strong>1,8 miljoen.</strong></p>
+        <div class="statement-wrap shell">
+          <p class="statement" data-statement>
+            <span class="sr-only">Van 300 views naar 1,8 miljoen.</span>
+            <span aria-hidden="true">
+              <span class="statement__from">Van <span class="statement__old">300 views<svg viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M4 28C80 18 160 24 296 10" pathLength="1" /></svg></span></span><br />
+              naar <strong data-count>1,8 miljoen.</strong>
+            </span>
+          </p>
+        </div>
 
-          <div class="prose">
+        <div class="shell">
+          <div class="prose" data-reveal>
             <p>Een Italiaanse vrouw stond te zingen en ik vond haar sprekend lijken op Inez Weski. Ik schreef:</p>
-            <blockquote>“Inez Weski in de EBI in Vught, karaokeavond.”</blockquote>
+            <blockquote class="quote">
+              <p>“Inez Weski in de EBI in Vught, karaokeavond.”</p>
+              <svg class="quote__stroke" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10C60 15 120 5 180 11s85-2 114 1" pathLength="1" /></svg>
+            </blockquote>
             <p>Diezelfde dag ging het filmpje naar ongeveer 1,8 miljoen views.</p>
             <p>Toen wist ik: mensen lachen niet alleen om de filmpjes, maar vooral om mijn manier van kijken.</p>
           </div>
         </div>
       </section>
 
-      <section class="section section--partners" id="samenwerkingen" aria-labelledby="samenwerkingen-title">
-        <div class="shell content-column">
-          <h2 id="samenwerkingen-title">Samenwerkingen</h2>
-          <div class="prose">
+      <section class="section" id="samenwerkingen" aria-labelledby="samenwerkingen-title">
+        <div class="shell">
+          <h2 id="samenwerkingen-title" data-split>Samenwerkingen</h2>
+          <div class="prose" data-reveal>
             <p>Op dit moment werkt De Straat Lacht samen met:</p>
           </div>
-          <img class="partner-logo" src="/logo/fakesniff.png" alt="Fakesniff" width="976" height="508" loading="lazy" />
+          <a class="partner" href="https://fakesniff.com" target="_blank" rel="noopener" data-reveal>
+            <img src="/logo/fakesniff.png" alt="Fakesniff" width="976" height="508" loading="lazy" />
+          </a>
         </div>
       </section>
 
       <section class="section" id="wat-we-doen" aria-labelledby="wat-we-doen-title">
-        <div class="shell content-column">
-          <h2 id="wat-we-doen-title">Wat De Straat Lacht doet</h2>
-          <div class="prose">
-            <p>De Straat Lacht houdt zich bezig met content, film, reclame, online verspreiding en influencerwerk.</p>
+        <div class="shell">
+          <h2 id="wat-we-doen-title" data-split>Wat De Straat Lacht doet</h2>
+          <div class="prose" data-reveal>
+            <p>De Straat Lacht houdt zich bezig met:</p>
           </div>
-          <p class="contact">
+          <ul class="work" data-work>
+            <li>Content</li>
+            <li>Film</li>
+            <li>Reclame</li>
+            <li>Online verspreiding</li>
+            <li>Influencerwerk</li>
+          </ul>
+          <p class="contact" data-reveal>
             <span class="contact__label">Contact</span>
             <a href="mailto:info@destraatlacht.nl">info@destraatlacht.nl</a>
           </p>
@@ -111,19 +135,20 @@
       </section>
 
       <section class="section" id="volg" aria-labelledby="volg-title">
-        <div class="shell content-column">
-          <h2 id="volg-title">Volg De Straat Lacht</h2>
-          <ul class="socials">
-            <li><a class="button button--outline" href="https://www.instagram.com/destraatlacht_official?stkn=MThmMHBjMHl3amhm&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a class="button button--outline" href="https://youtube.com/@destraatlacht?si=eH4rUmRG093wTZYe" target="_blank" rel="noopener noreferrer">YouTube</a></li>
-            <li><a class="button button--outline" href="https://www.tiktok.com/@destraatlacht?_r=1&amp;_t=ZG-99ySNdWuIqX" target="_blank" rel="noopener noreferrer">TikTok</a></li>
-            <li><a class="button button--outline" href="https://www.facebook.com/share/18fsDnPJ9D/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <div class="shell">
+          <h2 id="volg-title" data-split>Volg De Straat Lacht</h2>
+          <ul class="socials" data-socials>
+            <li><a href="https://www.instagram.com/destraatlacht_official?stkn=MThmMHBjMHl3amhm&amp;utm_source=qr" target="_blank" rel="noopener noreferrer"><span>Instagram</span><i aria-hidden="true">↗</i></a></li>
+            <li><a href="https://youtube.com/@destraatlacht?si=eH4rUmRG093wTZYe" target="_blank" rel="noopener noreferrer"><span>YouTube</span><i aria-hidden="true">↗</i></a></li>
+            <li><a href="https://www.tiktok.com/@destraatlacht?_r=1&amp;_t=ZG-99ySNdWuIqX" target="_blank" rel="noopener noreferrer"><span>TikTok</span><i aria-hidden="true">↗</i></a></li>
+            <li><a href="https://www.facebook.com/share/18fsDnPJ9D/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><span>Facebook</span><i aria-hidden="true">↗</i></a></li>
           </ul>
         </div>
       </section>
     </main>
 
     <footer class="footer">
+      <p class="footer__big" aria-hidden="true" data-footer-big>De Straat Lacht</p>
       <div class="shell footer__inner">
         <p>De Straat Lacht · Instagram: <a href="https://instagram.com/destraatlacht_official" target="_blank" rel="noopener noreferrer" data-ig-link data-ig-handle>@destraatlacht_official</a> · © <span data-year>2026</span></p>
       </div>
