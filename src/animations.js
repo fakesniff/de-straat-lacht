@@ -21,8 +21,9 @@ function initActiveNav() {
     // De laatste sectie waarvan de bovenkant boven het midden van het scherm zit.
     const middle = window.innerHeight * 0.5;
     const current = sections.filter((section) => section.getBoundingClientRect().top <= middle).pop() || sections[0];
-    // Wat De Straat Lacht doet en Volg horen bij de laatste menu-optie.
-    const id = ['wat-we-doen', 'volg'].includes(current.id) ? 'samenwerkingen' : current.id;
+    // Secties zonder eigen menu-optie lichten de optie erboven op.
+    const parent = { 'wat-we-doen': 'samenwerkingen', volg: 'tarieven' };
+    const id = parent[current.id] || current.id;
     links.forEach((link) => link.classList.toggle('is-active', link.dataset.nav === id));
   };
   const request = () => {

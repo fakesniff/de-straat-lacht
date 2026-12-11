@@ -521,6 +521,62 @@ section[tabindex="-1"]:focus { outline: none; }
 
 .contact a:hover { text-underline-offset: 0.35em; }
 
+/* Tarieven: kale prijslijst met dunne lijnen, prijs rechts. */
+.rates {
+  width: 100%;
+  max-width: 48rem;
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  border-collapse: collapse;
+}
+
+.rates caption {
+  padding-bottom: 0.75rem;
+  color: var(--gray);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.rates tr { border-top: 1px solid var(--line); }
+.rates tr:last-child { border-bottom: 1px solid var(--line); }
+
+.rates th, .rates td {
+  padding-block: 1.1rem;
+  vertical-align: baseline;
+}
+
+.rates th {
+  padding-right: 1.5rem;
+  color: var(--soft);
+  font-weight: 400;
+  text-align: left;
+}
+
+.rates th small {
+  display: block;
+  color: var(--gray);
+  font-size: 0.85em;
+}
+
+.rates td {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.terms {
+  max-width: 48rem;
+  margin: clamp(2rem, 5vw, 3rem) 0 0;
+  padding-left: 1.1rem;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+.terms li + li { margin-top: 0.5rem; }
+
 /* Volg: grote rijen die bij hover omdraaien naar wit. */
 .socials {
   margin: 0;
@@ -615,6 +671,8 @@ section[tabindex="-1"]:focus { outline: none; }
 
 @media (max-width: 680px) {
   .brand span { display: none; }
+  /* Vijf menu-items passen niet; het kroontje linkt al naar boven. */
+  .nav a[href="#home"] { display: none; }
   .hero-logo__art > img { height: clamp(220px, 46vh, 420px); }
   .button-row { width: min(100%, 20rem); }
   .button-row .button { width: 100%; }
